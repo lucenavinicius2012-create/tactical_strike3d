@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CUPBRAWL — Run &amp; Gun Cartoon (Fases &amp; Bosses)</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="cabinet">
+    <!-- Barra superior vintage -->
+    <header class="top-strip">
+      <div class="brand-wrap">
+        <span class="brand-badge">1930 CARTOON</span>
+        <h1>CUPBRAWL</h1>
+      </div>
+      <div class="top-controls">
+        <span id="stage-status" class="stage-pill">SELEÇÃO DE FASES</span>
+        <button id="music-btn" class="vintage-btn small" type="button">🎵 Música: ON</button>
+        <button id="map-btn" class="vintage-btn small hidden" type="button">🗺️ Mapa</button>
+      </div>
+    </header>
+
+    <!-- Palco principal 16:9 -->
+    <div class="stage-frame">
+      <canvas id="game-canvas" width="960" height="540"></canvas>
+
+      <!-- HUD durante o jogo -->
+      <div id="hud" class="hud hidden">
+        <div class="hud-left">
+          <div class="hp-pill" id="hud-hp">HP 3</div>
+          <div class="cards-row" id="hud-cards" title="Cartas de Super (X = EX / 5 cartas = SUPER RAIO)"></div>
+          <div class="weapon-pill" id="hud-weapon">🔵 TIRO RÁPIDO (E)</div>
+        </div>
+        <div class="hud-right">
+          <div class="coin-pill" id="hud-coins">🪙 0</div>
+          <div class="progress-pill" id="hud-progress">FASE 1</div>
+        </div>
+      </div>
+
+      <!-- Barra de vida do Boss (aparece na arena do chefe) -->
+      <div id="boss-hud" class="boss-hud hidden">
+        <div class="boss-hud-top">
+          <span id="boss-name">SR. CENOURÃO</span>
+          <span id="boss-phase">FASE 1</span>
+        </div>
+        <div class="boss-bar-track">
+          <div id="boss-bar-fill" class="boss-bar-fill"></div>
+        </div>
+      </div>
+
+      <!-- Banner dramático (READY? WALLOP! / KNOCKOUT!) -->
+      <div id="splash-banner" class="splash-banner hidden">
+        <div id="splash-text" class="splash-text">WALLOP!</div>
+        <div id="splash-sub" class="splash-sub">A BRIGA VAI COMEÇAR!</div>
+      </div>
+
+      <!-- TELA 1: MAPA / SELEÇÃO DE FASES -->
+      <div id="menu-overlay" class="overlay visible">
+        <div class="poster-card">
+          <div class="poster-ribbon">ILHA TINTEIRO • RUN &amp; GUN + BOSS RUSH</div>
+          <h2>CUPBRAWL</h2>
+          <p class="poster-sub">Atire em 8 direções, dê <strong>Dash</strong>, faça <strong>Parry no Rosa</strong> para carregar seu Super Raio e derrote os 3 Chefões!</p>
+
+          <div id="stage-cards" class="stage-cards"></div>
+
+          <div class="mode-toggle-row">
+            <label class="toggle-check">
+              <input id="direct-boss-toggle" type="checkbox" />
+              <span>⚡ Ir direto para o Boss (pular parte de plataformas)</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- TELA 2: VOCÊ MORREU (estilo Cuphead com barra de progresso!) -->
+      <div id="death-overlay" class="overlay">
+        <div class="death-card">
+          <div class="death-title">VOCÊ CAIU!</div>
+          <p id="death-quote" class="death-quote">"Não desista, Xicrinho! Tente de novo!"</p>
+          <div class="death-progress-wrap">
+            <div class="death-track">
+              <div id="death-bar" class="death-bar"></div>
+              <span class="death-flag">🏁</span>
+            </div>
+            <span id="death-percent" class="death-pct">0% da fase</span>
+          </div>
+          <div class="overlay-btns">
+            <button id="retry-btn" class="vintage-btn primary" type="button">↻ Tentar Novamente</button>
+            <button id="death-map-btn" class="vintage-btn" type="button">🗺️ Voltar ao Mapa</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TELA 3: VITÓRIA / KNOCKOUT! -->
+      <div id="victory-overlay" class="overlay">
+        <div class="victory-card">
+          <div class="victory-ribbon">KNOCKOUT!!</div>
+          <h3 id="victory-boss">CHEFE DERROTADO!</h3>
+          <div class="result-grid">
+            <div><span>Tempo</span><strong id="res-time">00:00</strong></div>
+            <div><span>Vida Restante</span><strong id="res-hp">3/3</strong></div>
+            <div><span>Parrys</span><strong id="res-parry">0</strong></div>
+            <div><span>Nota</span><strong id="res-grade" class="grade">A+</strong></div>
+          </div>
+          <div class="overlay-btns">
+            <button id="next-stage-btn" class="vintage-btn primary" type="button">▶ Próxima Fase</button>
+            <button id="victory-map-btn" class="vintage-btn" type="button">🗺️ Mapa das Fases</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra de Controles -->
+    <footer class="controls-strip">
+      <span><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> Mover</span>
+      <span><kbd>Espaço</kbd> / <kbd>W</kbd> Pular (e <b>Parry</b> no Rosa!)</span>
+      <span><kbd>J</kbd> / <kbd>Z</kbd> / <kbd>Clique</kbd> Atirar</span>
+      <span><kbd>K</kbd> / <kbd>C</kbd> Dash</span>
+      <span><kbd>Shift</kbd> Travar Mira (8 direções)</span>
+      <span><kbd>E</kbd> Trocar Arma</span>
+      <span><kbd>X</kbd> / <kbd>L</kbd> Super / EX</span>
+    </footer>
+  </div>
+
+  <script src="./audio.js"></script>
+  <script src="./stages.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>

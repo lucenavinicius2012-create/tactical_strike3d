@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tactical Strike 3D — FPS Estilo CS</title>
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <div id="game-container"></div>
+
+  <!-- Overlays visuais -->
+  <div id="scope-overlay">
+    <div class="scope-mil-dots"></div>
+    <div class="scope-center-dot"></div>
+  </div>
+  <div id="damage-overlay"></div>
+  <div id="kill-flash"></div>
+
+  <!-- HUD em Jogo -->
+  <div id="hud">
+    <!-- Radar / Minimapa -->
+    <div id="radar-wrapper">
+      <canvas id="radar-canvas" width="176" height="176"></canvas>
+      <div class="radar-label" id="radar-zone">DE_FAVELA</div>
+    </div>
+
+    <!-- Rádio Tático (Vozes em Inglês) -->
+    <div id="radio-feed"></div>
+
+    <!-- Placar & Tempo -->
+    <div id="top-bar">
+      <div class="score-box score-ct">
+        <span class="score-team" id="team-label-ct">CT (VOCÊ)</span>
+        <span class="score-val" id="score-ct">0</span>
+      </div>
+      <div class="timer-box">
+        <span id="round-timer">01:45</span>
+        <span id="round-label">ROUND 1</span>
+      </div>
+      <div class="score-box score-t">
+        <span class="score-team" id="team-label-t">BOTS (TR)</span>
+        <span class="score-val" id="score-t">0</span>
+      </div>
+    </div>
+
+    <!-- Killfeed -->
+    <div id="killfeed"></div>
+
+    <!-- Mira dinâmica -->
+    <div id="crosshair">
+      <div class="ch-line" id="ch-top"></div>
+      <div class="ch-line" id="ch-bottom"></div>
+      <div class="ch-line" id="ch-left"></div>
+      <div class="ch-line" id="ch-right"></div>
+      <div id="ch-dot"></div>
+    </div>
+
+    <!-- Hitmarker -->
+    <div id="hitmarker">
+      <div class="hm-arm"></div>
+      <div class="hm-arm"></div>
+      <div class="hm-arm"></div>
+      <div class="hm-arm"></div>
+    </div>
+
+    <!-- Banner central de round / avisos -->
+    <div id="center-banner">
+      <div id="banner-title">ROUND 1</div>
+      <div id="banner-sub">Elimine todos os inimigos!</div>
+    </div>
+
+    <!-- Barra de recarga -->
+    <div id="reload-indicator">
+      <div class="reload-text" id="reload-text">RECARREGANDO...</div>
+      <div class="reload-track"><div id="reload-fill"></div></div>
+    </div>
+
+    <!-- Aviso de Loot próximo (Mundo Aberto) -->
+    <div id="loot-prompt"></div>
+
+    <!-- Vida, Colete e Dinheiro -->
+    <div id="bottom-left">
+      <div id="sprint-badge">⚡ CORRENDO</div>
+      <div id="money-display">$ 800</div>
+      <div class="vitals-row">
+        <div class="vital-card">
+          <div class="vital-icon" style="color:#2ed573">+</div>
+          <div>
+            <div class="vital-val" id="hp-val">100</div>
+            <div class="vital-bar-wrap"><div class="vital-bar-fill" id="hp-bar"></div></div>
+          </div>
+        </div>
+        <div class="vital-card">
+          <div class="vital-icon" style="color:#5ea8ff">🛡</div>
+          <div>
+            <div class="vital-val" id="armor-val">100</div>
+            <div class="vital-bar-wrap"><div class="vital-bar-fill" id="armor-bar"></div></div>
+          </div>
+        </div>
+        <div class="vital-card" id="medkit-card" style="display:none;min-width:98px;">
+          <div class="vital-icon" style="color:#ff5252">✚</div>
+          <div>
+            <div class="vital-val" id="medkit-val">1</div>
+            <div style="font-size:10px;color:#93a1b5;font-weight:700;">[H] CURAR</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inventário de Armas & Munição -->
+    <div id="bottom-right">
+      <div id="weapon-list"></div>
+      <div id="ammo-panel">
+        <span id="active-weapon-name">AK-47</span>
+        <span id="ammo-mag">30</span>
+        <span id="ammo-reserve">/ 90</span>
+      </div>
+    </div>
+
+    <!-- Dica rápida de controles -->
+    <div id="controls-hint">
+      <kbd>WASD</kbd> Mover · <kbd>Ctrl</kbd> Correr · <kbd>1-8</kbd> Armas · <kbd>R</kbd> Recarregar · <kbd>E</kbd> Loot · <kbd>H</kbd> Kit Médico · <kbd>V</kbd> Rádio (EN) · <kbd>B</kbd> Comprar
+    </div>
+  </div>
+
+  <!-- Placar (Segurar TAB) -->
+  <div id="scoreboard">
+    <h3>Placar da Partida — DE_FAVELA</h3>
+    <table class="sb-table">
+      <thead>
+        <tr>
+          <th>Jogador</th>
+          <th>Time</th>
+          <th>Abates</th>
+          <th>Mortes</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="scoreboard-body"></tbody>
+    </table>
+  </div>
+
+  <!-- Menu Principal -->
+  <div id="main-menu" class="overlay-screen visible">
+    <div class="menu-card">
+      <div class="menu-header">
+        <div>
+          <h1 class="game-title">Tactical Strike 3D</h1>
+          <p class="game-subtitle">FPS Tático 3D Realista · Mundo Aberto 20 NPCs · Favela 2º Andar · Modo 4v4 · Vozes EN</p>
+        </div>
+        <div style="text-align:right;font-size:12px;color:#93a1b5;">
+          100% 3D no Navegador<br><strong style="color:#f5a623;">Three.js + Web Audio</strong>
+        </div>
+      </div>
+
+      <div class="mode-grid">
+        <button class="mode-btn selected" data-mode="openworld">
+          <div class="mode-title">🌍 Mundo Aberto (20 NPCs + Loots)</div>
+          <div class="mode-desc">Mapa gigante com <strong>12 casas entráveis</strong>, loots pelo chão e interiores (armas, munição, colete, kit médico) e <strong>20 NPCs inteligentes</strong> que se curam, pegam armas melhores e lutam entre si!</div>
+        </button>
+        <button class="mode-btn" data-mode="4v4">
+          <div class="mode-title">⚔️ Modo 4v4 (Favela 2º Andar)</div>
+          <div class="mode-desc"><strong>Você + 3 aliados CT</strong> contra <strong>4 inimigos TR</strong> em rounds táticos na Favela com 2º andar acessível, nomes sobre os bonecos e vozes táticas em inglês!</div>
+        </button>
+        <button class="mode-btn" data-mode="arsenal">
+          <div class="mode-title">🔫 Arsenal Livre (Mata-Mata)</div>
+          <div class="mode-desc">Todas as <strong>8 armas desbloqueadas</strong> desde o início (AK-47, M4A1-S, AWP, P90, XM1014, Deagle, Glock e Karambit). Bots renascem sem parar!</div>
+        </button>
+        <button class="mode-btn" data-mode="classic">
+          <div class="mode-title">🏆 Competitivo (1vN + Loja B)</div>
+          <div class="mode-desc">Partida tática em rounds sozinho contra o esquadrão inimigo. Comece com <strong>$1.600</strong>, ganhe dinheiro por abates/rounds e abra a loja com <strong>B</strong>!</div>
+        </button>
+      </div>
+
+      <div class="settings-row">
+        <div class="setting-item">
+          <label for="bot-count">Bots:</label>
+          <select id="bot-count">
+            <option value="3">3 Inimigos</option>
+            <option value="5" selected>5 Inimigos (Clássico 1v5)</option>
+            <option value="7">7 Inimigos (Caos)</option>
+          </select>
+        </div>
+        <div class="setting-item">
+          <label for="difficulty">Dificuldade:</label>
+          <select id="difficulty">
+            <option value="easy">Fácil</option>
+            <option value="medium" selected>Médio</option>
+            <option value="hard">Difícil</option>
+          </select>
+        </div>
+        <div class="setting-item">
+          <label for="sensitivity">Sensibilidade:</label>
+          <input type="range" id="sensitivity" min="0.4" max="2.5" step="0.1" value="1.0" />
+          <span id="sens-val">1.0x</span>
+        </div>
+        <div class="setting-item">
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="audio-enabled" checked />
+            <span>🔊 Áudio (desmarque na aba embutida)</span>
+          </label>
+        </div>
+      </div>
+
+      <button id="btn-play" class="primary-btn">INICIAR PARTIDA</button>
+
+      <div class="controls-grid">
+        <div><b>WASD</b> — Movimentação</div>
+        <div><b>Mouse Esq.</b> — Atirar / Facada</div>
+        <div><b>Mouse Dir.</b> — Scope AWP / Faca Forte</div>
+        <div><b>1 a 8 / Scroll</b> — Trocar Arma</div>
+        <div><b>Q</b> — Troca Rápida (Última Arma)</div>
+        <div><b>R</b> — Recarregar</div>
+        <div><b>B</b> — Menu de Compra</div>
+        <div><b>Ctrl</b> — Correr (Sprint)</div>
+        <div><b>E / H</b> — Pegar Loot / Usar Kit Médico</div>
+        <div><b>V</b> — Rádio / Comandos em Inglês</div>
+        <div><b>C / Shift</b> — Agachar / Andar Preciso</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu de Pausa -->
+  <div id="pause-menu" class="overlay-screen">
+    <div class="menu-card" style="max-width:460px;text-align:center;">
+      <h2 class="game-title" style="font-size:26px;margin-bottom:8px;">JOGO PAUSADO</h2>
+      <p style="color:#93a1b5;margin-bottom:20px;font-size:13px;">Clique abaixo para voltar à mira e continuar o combate.</p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button id="btn-resume" class="primary-btn">CONTINUAR PARTIDA</button>
+        <button id="btn-open-buy-from-pause" class="secondary-btn">ABRIR MENU DE COMPRA (B)</button>
+        <button id="btn-restart" class="secondary-btn">REINICIAR PARTIDA</button>
+        <button id="btn-back-menu" class="secondary-btn">VOLTAR AO MENU PRINCIPAL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu de Compra (Tecla B) -->
+  <div id="buy-menu" class="overlay-screen">
+    <div class="menu-card">
+      <div class="menu-header">
+        <div>
+          <h2 class="game-title" style="font-size:24px;">MENU DE COMPRA</h2>
+          <p class="game-subtitle">Clique em uma arma para comprar e equipar imediatamente</p>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:11px;color:#93a1b5;text-transform:uppercase;">Seu Saldo</div>
+          <div id="buy-money" style="font-family:Consolas,monospace;font-size:26px;font-weight:900;color:#2ed573;">$ 1600</div>
+        </div>
+      </div>
+
+      <div id="buy-grid" class="buy-grid"></div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <button id="btn-buy-armor" class="secondary-btn" style="flex:1;">🛡 Colete + Capacete (100) — <span style="color:#2ed573">$650</span></button>
+        <button id="btn-buy-ammo" class="secondary-btn" style="flex:1;">📦 Reabastecer Toda Munição — <span style="color:#2ed573">$300</span></button>
+        <button id="btn-close-buy" class="primary-btn" style="width:auto;padding:10px 26px;">FECHAR (B)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts (funciona 100% offline via arquivo local ou servidor HTTP) -->
+  <script src="lib/three.min.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/voices.js"></script>
+  <script src="src/textures.js"></script>
+  <script src="src/map.js"></script>
+  <script src="src/openworld.js"></script>
+  <script src="src/loot.js"></script>
+  <script src="src/weapons.js"></script>
+  <script src="src/effects.js"></script>
+  <script src="src/bots.js"></script>
+  <script src="src/game.js"></script>
+</body>
+</html>

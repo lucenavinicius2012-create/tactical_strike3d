@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dino Runner — Jogo Básico</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-wrapper">
+    <header class="hud">
+      <div class="title-group">
+        <h1>DINO RUNNER</h1>
+        <span class="badge">CORRIDA INFINITA</span>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="label">RECORDE</span>
+          <span id="high-score" class="value">00000</span>
+        </div>
+        <div class="stat">
+          <span class="label">PONTOS</span>
+          <span id="score" class="value">00000</span>
+        </div>
+        <button id="mute-btn" class="icon-btn" type="button" aria-label="Alternar som" title="Alternar som (M)">
+          🔊
+        </button>
+      </div>
+    </header>
+
+    <div class="canvas-container">
+      <canvas id="game-canvas" width="900" height="320" aria-label="Área do jogo Dino Runner"></canvas>
+
+      <!-- Tela inicial -->
+      <div id="start-overlay" class="overlay visible">
+        <div class="overlay-card">
+          <h2>Pronto para correr?</h2>
+          <p>Desvie dos obstáculos e faça a maior pontuação possível.</p>
+          <button id="start-btn" class="primary-btn" type="button">Iniciar Jogo</button>
+          <p class="hint">Ou pressione <kbd>Espaço</kbd> / <kbd>↑</kbd></p>
+        </div>
+      </div>
+
+      <!-- Tela de Game Over -->
+      <div id="gameover-overlay" class="overlay">
+        <div class="overlay-card">
+          <h2>Fim de Jogo!</h2>
+          <p class="final-score-text">
+            Pontuação: <strong id="final-score">0</strong>
+            <span id="new-record-badge" class="new-record hidden">NOVO RECORDE!</span>
+          </p>
+          <button id="restart-btn" class="primary-btn" type="button">Jogar Novamente</button>
+          <p class="hint">Ou pressione <kbd>Espaço</kbd> / <kbd>R</kbd></p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="controls-bar">
+      <div class="control-item">
+        <kbd>Espaço</kbd> / <kbd>↑</kbd> / <kbd>W</kbd>
+        <span>Pular (segure para pular mais alto)</span>
+      </div>
+      <div class="control-item">
+        <kbd>↓</kbd> / <kbd>S</kbd>
+        <span>Abaixar / Cair rápido</span>
+      </div>
+      <div class="control-item">
+        <kbd>P</kbd>
+        <span>Pausar</span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="RotinaFoco" />
+  <title>RotinaFoco Pro — Rotina, Estudos, Finanças &amp; Inglês</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon.svg" />
+  <link rel="stylesheet" href="./style.css?v=3" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="workspace">
+    <!-- BARRA LATERAL (DESKTOP) -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">⚡</div>
+        <div>
+          <h1 class="brand-name">RotinaFoco</h1>
+          <span class="brand-sub">Sistema Produtivo</span>
+        </div>
+      </div>
+
+      <nav class="side-nav" aria-label="Menu principal">
+        <button class="side-btn active" data-view="routine" type="button">
+          <span class="side-icon">📋</span>
+          <span>Rotina &amp; Painel</span>
+        </button>
+        <button class="side-btn" data-view="studies" type="button">
+          <span class="side-icon">📚</span>
+          <span>O que Estudar</span>
+        </button>
+        <button class="side-btn" data-view="finance" type="button">
+          <span class="side-icon">💰</span>
+          <span>Finanças</span>
+        </button>
+        <button class="side-btn" data-view="english" type="button">
+          <span class="side-icon">🇬🇧</span>
+          <span>Inglês</span>
+        </button>
+        <button class="side-btn" data-view="focus" type="button">
+          <span class="side-icon">⏱️</span>
+          <span>Modo Foco</span>
+        </button>
+        <button class="side-btn" data-view="settings" type="button">
+          <span class="side-icon">⚙️</span>
+          <span>Ajustes</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-progress-card">
+          <div class="sp-row">
+            <span>Meta Diária</span>
+            <strong id="sidebar-percent">0%</strong>
+          </div>
+          <div class="sp-bar">
+            <div id="sidebar-bar-fill" class="sp-bar-fill"></div>
+          </div>
+          <p id="sidebar-streak" class="sp-meta">🔥 0 dias seguidos</p>
+        </div>
+
+        <button id="install-btn" class="install-btn hidden" type="button">
+          ⬇ Instalar Aplicativo
+        </button>
+      </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL -->
+    <div class="main-area">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <p id="today-date" class="topbar-date">Hoje</p>
+          <h2 id="view-heading" class="topbar-title">Painel de Produtividade</h2>
+        </div>
+
+        <div class="topbar-right">
+          <span id="live-clock" class="clock-pill">00:00</span>
+          <span id="offline-pill" class="status-pill hidden">Offline</span>
+          <button id="topbar-add-btn" class="primary-btn" type="button">+ Nova Tarefa</button>
+        </div>
+      </header>
+
+      <!-- CONTEÚDO DAS ABAS -->
+      <main class="content">
+        <!-- =========================================
+             VIEW 1: ROTINA & PAINEL PRODUTIVO
+        ========================================== -->
+        <section id="view-routine" class="view active">
+          <!-- KPIs superiores -->
+          <div class="kpi-grid">
+            <article class="kpi-card accent-emerald">
+              <div class="kpi-head">
+                <span class="kpi-label">Progresso do Dia</span>
+                <span class="kpi-icon">🎯</span>
+              </div>
+              <div class="kpi-main">
+                <strong id="kpi-tasks">0 / 0</strong>
+                <span id="kpi-percent-badge" class="pill emerald">0%</span>
+              </div>
+              <div class="mini-progress"><div id="kpi-progress-bar"></div></div>
+            </article>
+
+            <article class="kpi-card accent-sky">
+              <div class="kpi-head">
+                <span class="kpi-label">Foco &amp; Pomodoro</span>
+                <span class="kpi-icon">🍅</span>
+              </div>
+              <div class="kpi-main">
+                <strong id="kpi-focus">0m</strong>
+                <span id="kpi-pomo-count" class="pill sky">0 blocos</span>
+              </div>
+              <p class="kpi-sub" id="kpi-streak-sub">🔥 0 dias seguidos</p>
+            </article>
+
+            <article class="kpi-card accent-amber">
+              <div class="kpi-head">
+                <span class="kpi-label">Saldo do Mês</span>
+                <span class="kpi-icon">💰</span>
+              </div>
+              <div class="kpi-main">
+                <strong id="kpi-balance">R$ 0,00</strong>
+                <span id="kpi-savings-badge" class="pill amber">Finanças</span>
+              </div>
+              <p class="kpi-sub" id="kpi-finance-sub">Acompanhe entradas e saídas</p>
+            </article>
+
+            <article class="kpi-card accent-violet">
+              <div class="kpi-head">
+                <span class="kpi-label">Inglês Hoje</span>
+                <span class="kpi-icon">🇬🇧</span>
+              </div>
+              <div class="kpi-main">
+                <strong id="kpi-english-skills">0 / 4</strong>
+                <span id="kpi-vocab-count" class="pill violet">0 palavras</span>
+              </div>
+              <p class="kpi-sub">Listening • Reading • Writing • Speaking</p>
+            </article>
+          </div>
+
+          <!-- Grid principal 2 colunas no desktop -->
+          <div class="dashboard-split">
+            <!-- Coluna esquerda: Rotina detalhada -->
+            <div class="routine-column">
+              <!-- Destaque da próxima tarefa prioritária -->
+              <div id="next-focus-banner" class="spotlight-card">
+                <div class="spotlight-info">
+                  <span class="spotlight-tag">⚡ PRÓXIMO BLOCO RECOMENDADO</span>
+                  <h3 id="spotlight-title">Carregando sua rotina...</h3>
+                  <p id="spotlight-subject" class="spotlight-subject"></p>
+                  <p id="spotlight-plan" class="spotlight-plan"></p>
+                </div>
+                <button id="spotlight-start-btn" class="primary-btn large" type="button">
+                  Iniciar Foco ▶
+                </button>
+              </div>
+
+              <!-- Barra de filtros -->
+              <div class="filters-bar">
+                <div class="chip-group" role="tablist" aria-label="Filtrar por período">
+                  <button class="chip active" data-period="all" type="button">Todos</button>
+                  <button class="chip" data-period="manha" type="button">☀️ Manhã</button>
+                  <button class="chip" data-period="tarde" type="button">🌤️ Tarde</button>
+                  <button class="chip" data-period="noite" type="button">🌙 Noite</button>
+                </div>
+
+                <select id="category-filter" class="compact-select" aria-label="Filtrar por categoria">
+                  <option value="all">Todas categorias</option>
+                  <option value="ingles">🇬🇧 Inglês</option>
+                  <option value="financas">💰 Finanças</option>
+                  <option value="estudos">📚 Estudos</option>
+                  <option value="produtividade">⚡ Produtividade</option>
+                  <option value="saude">🏃 Saúde</option>
+                </select>
+              </div>
+
+              <!-- Lista da rotina -->
+              <div id="routine-list" class="routine-list"></div>
+
+              <div id="empty-state" class="empty-state hidden">
+                <div class="empty-emoji">✨</div>
+                <h3>Nenhuma atividade nesse filtro</h3>
+                <p>Clique em <strong>+ Nova Tarefa</strong> para montar um novo bloco produtivo.</p>
+              </div>
+            </div>
+
+            <!-- Coluna direita: Widget Pomodoro + Regras de Produtividade -->
+            <aside class="side-widgets">
+              <div class="glass-card widget-pomo">
+                <div class="card-header">
+                  <h3>⏱️ Foco Rápido</h3>
+                  <button class="text-link" data-jump="focus" type="button">Tela cheia →</button>
+                </div>
+                <p id="mini-pomo-task" class="mini-pomo-task">Sessão livre (25 min)</p>
+                <div class="mini-timer-row">
+                  <span id="mini-timer-clock" class="mini-clock">25:00</span>
+                  <div class="mini-timer-actions">
+                    <button id="mini-pomo-toggle" class="primary-btn" type="button">Iniciar</button>
+                    <button id="mini-pomo-reset" class="ghost-btn" type="button" title="Reiniciar">↺</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="glass-card">
+                <div class="card-header">
+                  <h3>🧠 Método da Rotina</h3>
+                </div>
+                <ul class="method-list">
+                  <li>
+                    <strong>Regra MIT (3 Prioridades):</strong>
+                    <span>Resolva a tarefa mais difícil logo pela manhã, antes de distrações.</span>
+                  </li>
+                  <li>
+                    <strong>Estudo Ativo (80/20):</strong>
+                    <span>20% teoria e 80% prática (exercícios, falar em voz alta, aplicar).</span>
+                  </li>
+                  <li>
+                    <strong>Micro-hábitos diários:</strong>
+                    <span>15 min de Finanças + 30 min de Inglês todo dia vencem maratonas raras.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="glass-card">
+                <div class="card-header">
+                  <h3>📌 Prioridades de Hoje (MIT)</h3>
+                </div>
+                <div id="mit-list" class="mit-list"></div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- =========================================
+             VIEW 2: O QUE ESTUDAR (TRILHAS & ASSUNTOS)
+        ========================================== -->
+        <section id="view-studies" class="view">
+          <div class="section-banner">
+            <div>
+              <span class="eyebrow">ROTEIRO GUIADO</span>
+              <h3>Assuntos &amp; O que Estudar</h3>
+              <p>Trilhas organizadas de Inglês, Finanças e Produtividade com tópicos práticos para marcar conforme avança.</p>
+            </div>
+            <button id="add-study-btn" class="primary-btn" type="button">+ Novo Assunto</button>
+          </div>
+
+          <div class="chip-group study-filter-row">
+            <button class="chip study-chip active" data-study-cat="all" type="button">Todas trilhas</button>
+            <button class="chip study-chip" data-study-cat="ingles" type="button">🇬🇧 Inglês</button>
+            <button class="chip study-chip" data-study-cat="financas" type="button">💰 Finanças</button>
+            <button class="chip study-chip" data-study-cat="estudos" type="button">📚 Produtividade &amp; Tech</button>
+          </div>
+
+          <div id="study-grid" class="study-grid"></div>
+        </section>
+
+        <!-- =========================================
+             VIEW 3: FINANÇAS
+        ========================================== -->
+        <section id="view-finance" class="view">
+          <div class="finance-top-grid">
+            <article class="kpi-card accent-emerald">
+              <span class="kpi-label">Entradas</span>
+              <strong id="fin-income" class="fin-big positive">R$ 0,00</strong>
+            </article>
+            <article class="kpi-card accent-rose">
+              <span class="kpi-label">Saídas</span>
+              <strong id="fin-expense" class="fin-big negative">R$ 0,00</strong>
+            </article>
+            <article class="kpi-card accent-sky">
+              <span class="kpi-label">Saldo Atual</span>
+              <strong id="fin-balance" class="fin-big">R$ 0,00</strong>
+            </article>
+            <article class="kpi-card accent-amber">
+              <span class="kpi-label">Meta 50 / 30 / 20</span>
+              <strong id="fin-rate" class="fin-big">0%</strong>
+              <p class="kpi-sub">Taxa de economia atual</p>
+            </article>
+          </div>
+
+          <div class="two-col-grid">
+            <!-- Lançamentos financeiros -->
+            <div class="glass-card">
+              <div class="card-header">
+                <h3>💸 Registro Diário de Finanças</h3>
+              </div>
+
+              <form id="finance-form" class="inline-form">
+                <input id="fin-desc" type="text" placeholder="Ex.: Almoço, Salário, Aporte Selic..." required />
+                <input id="fin-amount" type="number" step="0.01" min="0.01" placeholder="Valor (R$)" required />
+                <select id="fin-type">
+                  <option value="expense">Saída (-)</option>
+                  <option value="income">Entrada (+)</option>
+                </select>
+                <select id="fin-bucket">
+                  <option value="essencial">50% Essencial</option>
+                  <option value="desejo">30% Lazer/Desejo</option>
+                  <option value="investimento">20% Investimento</option>
+                  <option value="renda">Renda / Extra</option>
+                </select>
+                <button class="primary-btn" type="submit">Lançar</button>
+              </form>
+
+              <div class="budget-bars">
+                <div class="b-row">
+                  <span>Essenciais (meta 50%)</span>
+                  <strong id="b-essencial">R$ 0,00</strong>
+                </div>
+                <div class="b-row">
+                  <span>Lazer / Desejos (meta 30%)</span>
+                  <strong id="b-desejo">R$ 0,00</strong>
+                </div>
+                <div class="b-row">
+                  <span>Investimentos / Reserva (meta 20%)</span>
+                  <strong id="b-investimento">R$ 0,00</strong>
+                </div>
+              </div>
+
+              <div id="finance-list" class="tx-list"></div>
+            </div>
+
+            <!-- Trilha de Estudos em Finanças -->
+            <div class="glass-card">
+              <div class="card-header">
+                <h3>📘 O que Estudar em Finanças</h3>
+              </div>
+              <p class="card-intro">Estude 15 minutos por dia seguindo esta ordem prática para construir base sólida:</p>
+              <div id="finance-study-list" class="embedded-study-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================
+             VIEW 4: INGLÊS
+        ========================================== -->
+        <section id="view-english" class="view">
+          <div class="two-col-grid">
+            <!-- Prática diária + Vocabulário -->
+            <div class="stack-col">
+              <div class="glass-card">
+                <div class="card-header">
+                  <h3>🎯 Checklist Diário de Inglês (4 Habilidades)</h3>
+                </div>
+                <div id="english-skills-grid" class="skills-grid"></div>
+              </div>
+
+              <div class="glass-card">
+                <div class="card-header">
+                  <h3>🗂️ Caderno de Frases &amp; Vocabulário</h3>
+                  <span id="vocab-badge" class="pill violet">0 salvas</span>
+                </div>
+
+                <form id="vocab-form" class="inline-form vocab-form">
+                  <input id="vocab-en" type="text" placeholder="Frase ou palavra em inglês" required />
+                  <input id="vocab-pt" type="text" placeholder="Tradução / significado" required />
+                  <input id="vocab-note" type="text" placeholder="Exemplo ou contexto (opcional)" />
+                  <button class="primary-btn" type="submit">Adicionar</button>
+                </form>
+
+                <div id="vocab-list" class="vocab-list"></div>
+              </div>
+            </div>
+
+            <!-- Trilha de Estudos de Inglês -->
+            <div class="glass-card">
+              <div class="card-header">
+                <h3>🇬🇧 Assuntos &amp; O que Estudar em Inglês</h3>
+              </div>
+              <p class="card-intro">Combine input (ouvir e ler) com output (falar e escrever) todos os dias:</p>
+              <div id="english-study-list" class="embedded-study-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================
+             VIEW 5: MODO FOCO (POMODORO TELA GRANDE)
+        ========================================== -->
+        <section id="view-focus" class="view">
+          <div class="focus-layout">
+            <div class="glass-card focus-main-card">
+              <div class="mode-switcher" role="tablist">
+                <button class="mode-btn active" data-mode="focus" type="button">Foco</button>
+                <button class="mode-btn" data-mode="short" type="button">Pausa Curta</button>
+                <button class="mode-btn" data-mode="long" type="button">Pausa Longa</button>
+              </div>
+
+              <div class="timer-display-wrap">
+                <svg class="timer-ring" viewBox="0 0 260 260">
+                  <circle class="timer-track" cx="130" cy="130" r="114"></circle>
+                  <circle id="timer-ring-fill" class="timer-fill" cx="130" cy="130" r="114"></circle>
+                </svg>
+                <div class="timer-center">
+                  <span id="timer-mode-label" class="timer-mode-label">MODO FOCO</span>
+                  <span id="timer-clock" class="timer-clock">25:00</span>
+                  <span id="timer-cycle-info" class="timer-cycle-info">Ciclo 1 de 4</span>
+                </div>
+              </div>
+
+              <div class="timer-controls">
+                <button id="timer-reset-btn" class="circle-btn" type="button" title="Reiniciar">↺</button>
+                <button id="timer-toggle-btn" class="play-btn" type="button">Iniciar</button>
+                <button id="timer-skip-btn" class="circle-btn" type="button" title="Pular etapa">⏭</button>
+              </div>
+
+              <label class="checkbox-row">
+                <input id="auto-complete-check" type="checkbox" checked />
+                <span>Marcar tarefa vinculada como concluída ao encerrar o bloco de foco</span>
+              </label>
+            </div>
+
+            <div class="stack-col">
+              <div class="glass-card">
+                <div class="card-header">
+                  <h3>🎯 Tarefa &amp; Roteiro em Foco</h3>
+                </div>
+                <select id="focus-task-select" class="full-select" aria-label="Tarefa em foco">
+                  <option value="">Sessão livre (25 min)</option>
+                </select>
+                <div id="focus-study-preview" class="focus-study-preview">
+                  <p class="muted-text">Selecione uma tarefa da rotina para visualizar aqui o <strong>assunto</strong> e <strong>o que estudar</strong> enquanto o cronômetro roda.</p>
+                </div>
+              </div>
+
+              <div class="focus-stats-pair">
+                <div class="glass-card stat-tile">
+                  <span id="pomodoros-today" class="stat-big">0</span>
+                  <span class="stat-label">Pomodoros hoje</span>
+                </div>
+                <div class="glass-card stat-tile">
+                  <span id="focus-minutes-today" class="stat-big">0m</span>
+                  <span class="stat-label">Tempo focado</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================
+             VIEW 6: AJUSTES & BACKUP
+        ========================================== -->
+        <section id="view-settings" class="view">
+          <div class="two-col-grid">
+            <div class="glass-card">
+              <div class="card-header">
+                <h3>⏱️ Configurar Tempos do Pomodoro</h3>
+              </div>
+              <div class="settings-grid">
+                <label class="field">
+                  <span>Foco (min)</span>
+                  <input id="cfg-focus" type="number" min="1" max="120" value="25" />
+                </label>
+                <label class="field">
+                  <span>Pausa curta</span>
+                  <input id="cfg-short" type="number" min="1" max="60" value="5" />
+                </label>
+                <label class="field">
+                  <span>Pausa longa</span>
+                  <input id="cfg-long" type="number" min="1" max="60" value="15" />
+                </label>
+              </div>
+              <label class="checkbox-row">
+                <input id="cfg-sound" type="checkbox" checked />
+                <span>Tocar aviso sonoro suave ao terminar o tempo</span>
+              </label>
+              <button id="save-settings-btn" class="primary-btn full" type="button">Salvar Configurações</button>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-header">
+                <h3>💾 Dados &amp; Backup</h3>
+              </div>
+              <div class="action-stack">
+                <button id="reset-today-btn" class="outline-btn" type="button">Desmarcar tarefas concluídas de hoje</button>
+                <button id="restore-sample-btn" class="outline-btn" type="button">Restaurar rotina produtiva padrão</button>
+                <button id="export-btn" class="outline-btn" type="button">Exportar backup completo (.json)</button>
+                <label class="outline-btn file-btn">
+                  Importar backup (.json)
+                  <input id="import-input" type="file" accept="application/json" hidden />
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- NAVEGAÇÃO INFERIOR (APENAS MOBILE) -->
+    <nav class="mobile-nav" aria-label="Navegação mobile">
+      <button class="mnav-btn active" data-view="routine" type="button"><span>📋</span><small>Rotina</small></button>
+      <button class="mnav-btn" data-view="studies" type="button"><span>📚</span><small>Estudos</small></button>
+      <button class="mnav-btn" data-view="finance" type="button"><span>💰</span><small>Finanças</small></button>
+      <button class="mnav-btn" data-view="english" type="button"><span>🇬🇧</span><small>Inglês</small></button>
+      <button class="mnav-btn" data-view="focus" type="button"><span>⏱️</span><small>Foco</small></button>
+    </nav>
+  </div>
+
+  <!-- MODAL: CRIAR / EDITAR TAREFA DA ROTINA -->
+  <div id="task-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">Nova Atividade</h3>
+        <button id="modal-close-btn" class="icon-close" type="button" aria-label="Fechar">✕</button>
+      </div>
+
+      <form id="task-form" class="modal-form">
+        <input type="hidden" id="task-id" />
+
+        <label class="field">
+          <span>Título da atividade</span>
+          <input id="task-title" type="text" maxlength="70" placeholder="Ex.: Inglês — Listening + Shadowing" required />
+        </label>
+
+        <div class="form-row-3">
+          <label class="field">
+            <span>Horário</span>
+            <input id="task-time" type="time" value="08:00" required />
+          </label>
+          <label class="field">
+            <span>Período</span>
+            <select id="task-period">
+              <option value="manha">☀️ Manhã</option>
+              <option value="tarde">🌤️ Tarde</option>
+              <option value="noite">🌙 Noite</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Duração (min)</span>
+            <input id="task-duration" type="number" min="5" max="180" value="25" />
+          </label>
+        </div>
+
+        <div class="form-row-2">
+          <label class="field">
+            <span>Categoria</span>
+            <select id="task-category">
+              <option value="ingles">🇬🇧 Inglês</option>
+              <option value="financas">💰 Finanças</option>
+              <option value="estudos">📚 Estudos</option>
+              <option value="produtividade">⚡ Produtividade</option>
+              <option value="saude">🏃 Saúde</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Prioridade</span>
+            <select id="task-priority">
+              <option value="alta">🔥 Alta (MIT)</option>
+              <option value="media">⭐ Média</option>
+              <option value="normal">• Normal</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Assunto para estudar / focar</span>
+          <input id="task-subject" type="text" maxlength="90" placeholder="Ex.: Present Perfect & Phrasal Verbs / Reserva de Emergência" />
+        </label>
+
+        <label class="field">
+          <span>O que estudar / passo a passo prático</span>
+          <textarea id="task-plan" rows="3" placeholder="Ex.: 15 min de vídeo em inglês + anotar 5 frases novas + repetir em voz alta"></textarea>
+        </label>
+
+        <div class="modal-actions">
+          <button id="delete-task-btn" class="danger-btn hidden" type="button">Excluir</button>
+          <button class="primary-btn full" type="submit">Salvar Atividade</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: NOVO ASSUNTO DE ESTUDO -->
+  <div id="study-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="study-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="study-modal-title">Novo Assunto de Estudo</h3>
+        <button id="study-modal-close" class="icon-close" type="button" aria-label="Fechar">✕</button>
+      </div>
+
+      <form id="study-form" class="modal-form">
+        <label class="field">
+          <span>Assunto</span>
+          <input id="study-title" type="text" maxlength="80" placeholder="Ex.: Investimentos em Renda Fixa" required />
+        </label>
+
+        <div class="form-row-2">
+          <label class="field">
+            <span>Área</span>
+            <select id="study-cat">
+              <option value="ingles">🇬🇧 Inglês</option>
+              <option value="financas">💰 Finanças</option>
+              <option value="estudos">📚 Produtividade &amp; Tech</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Tempo sugerido (min)</span>
+            <input id="study-time" type="number" min="10" max="120" value="30" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>O que estudar (um item por linha)</span>
+          <textarea id="study-items" rows="4" placeholder="Entender CDI e Taxa Selic&#10;Comparar CDB vs Tesouro Direto&#10;Simular meta de 6 meses de reserva" required></textarea>
+        </label>
+
+        <button class="primary-btn full" type="submit">Criar Trilha de Estudo</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js?v=3"></script>
+</body>
+</html>
